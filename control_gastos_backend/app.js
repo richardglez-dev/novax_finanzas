@@ -8,13 +8,17 @@ exports.crearApp = ({ db, secreto, almacen, proveedor } = {}) => {
   if (!secreto || secreto.length < 32 || secreto.includes("REEMPLAZAR"))
     throw new Error("Configure JWT_SECRET con al menos 32 caracteres.");
   const app = express(),
-    m = require("./modelos/finanzas").crearModelo(db),
-    t = require("./servicios/ticketsServicio").crearServicio(
-      m,
-      almacen,
-      proveedor,
-    );
-  const passport = require("./config/passport")(db, secreto);
+  m = require("./modelos/finanzas").crearModelo(db),
+  t = require("./servicios/ticketsServicio").crearServicio(
+    m,
+    almacen,
+    proveedor,
+  );
+
+// Configuración para el proxy inverso de Railway
+app.set("trust proxy", 1);
+
+const passport = require("./config/passport")(db, secreto);
   app.disable("x-powered-by");
   app.use(helmet());
   app.use(
