@@ -86,3 +86,36 @@ test("subida conserva bytes originales y devuelve borrador revisable", async () 
   assert.equal(r.resultado.importe, "125000.00");
   assert.ok(cambios.some((c) => c.sql.includes("estado='completado'")));
 });
+
+test("OCR presenta el símbolo corregido y conserva la transcripción original", async () => {
+  const sharp = require("sharp");
+  const { randomUUID } = require("node:crypto");
+  const buffer = await sharp({ create: { width: 30, height: 30, channels: 3, background: "white" } }).png().toBuffer();
+  const texto = "Comercio\nPan 41.000\nTOTAL 410006\nTarjeta 41.000";
+  let textoGuardado;
+  const modelo = {
+    transaccion: async (u, fn) => fn({ execute: async () => [[]] }),
+    consultar: async (sql, args) => {
+      if (sql.includes("estado='completado'")) textoGuardado = args[0];
+      return [];
+    },
+  };
+  const r = await crearServicio(modelo, { guardar: async () => {} }, () => ({
+    nombre: "prueba", reconocer: async () => ({ texto, confianza: 90 }),
+  })).procesar(randomUUID(), { buffer, mimetype: "image/png" }, randomUUID());
+  assert.equal(r.resultado.importe, "41000.00");
+  assert.match(r.texto, /TOTAL 41\.000 ₲/);
+  assert.equal(textoGuardado, texto);
+});
+
+test("OCR en caché también presenta la transcripción normalizada", async () => {
+  const sharp = require("sharp");
+  const buffer = await sharp({ create: { width: 30, height: 30, channels: 3, background: "white" } }).png().toBuffer();
+  const resultado = { texto_normalizado: "TOTAL 41.000 ₲" };
+  const modelo = { transaccion: async (u, fn) => fn({ execute: async () => [[{
+    id: "ocr", estado: "completado", texto: "TOTAL 410006", resultado: JSON.stringify(resultado),
+  }]] }) };
+  const r = await crearServicio(modelo, {}, () => { throw new Error("No reprocesar"); })
+    .procesar("usuario", { buffer, mimetype: "image/png" }, "clave");
+  assert.equal(r.texto, resultado.texto_normalizado);
+});

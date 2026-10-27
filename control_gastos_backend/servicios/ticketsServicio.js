@@ -33,14 +33,13 @@ exports.crearServicio = (
     if (registro.existente) {
       if (["pendiente", "procesando"].includes(registro.estado))
         throw fallo(409, "El ticket todavía se está procesando.");
+      const resultado = typeof registro.resultado === "string"
+        ? JSON.parse(registro.resultado) : registro.resultado;
       return {
         id: registro.id,
         estado: registro.estado,
-        resultado:
-          typeof registro.resultado === "string"
-            ? JSON.parse(registro.resultado)
-            : registro.resultado,
-        texto: registro.texto,
+        resultado,
+        texto: resultado?.texto_normalizado || registro.texto,
         error: registro.error,
       };
     }
@@ -76,7 +75,7 @@ exports.crearServicio = (
       return {
         id: clave,
         estado: "completado",
-        texto: r.texto,
+        texto: resultado.texto_normalizado || r.texto,
         resultado,
         confianza: r.confianza,
       };

@@ -67,5 +67,39 @@ test("no elimina dígitos de un total real terminado en 6 ni adivina sin corrobo
   assert.equal(r.importe, "410006.00");
   assert.equal(r.detalles.length, 1);
   assert.equal(r.advertencias.some((s) => s.includes("Se corrigió")), false);
-  assert.equal(extraerTicket("Pan 41.000\nTOTAL 410006").importe, null);
+  assert.equal(extraerTicket("TOTAL 410006").importe, "410006.00");
+});
+
+test("símbolo 6: corrige sufijos y prefijos corroborados por productos sin línea de pago", () => {
+  for (const total of ["410006", "41.0006", "641000", "641.000", "6 41.000", "41.000 6"]) {
+    const r = extraerTicket("Comercio\nPan 41.000\nTOTAL " + total);
+    assert.equal(r.importe, "41000.00", total);
+    assert.equal(r.detalles.length, 1, total);
+  }
+});
+
+test("símbolo 6: usa el pago cuando no se reconocieron todos los productos", () => {
+  for (const total of ["410006", "41.0006", "641000"]) {
+    const r = extraerTicket("Comercio\nPan 5.000\nTOTAL " + total + "\nTarjeta 41.000");
+    assert.equal(r.importe, "41000.00", total);
+  }
+});
+
+test("símbolo 6: no modifica un total legítimo que empieza o termina en 6", () => {
+  for (const valor of ["641000", "410006", "6"]) {
+    const r = extraerTicket("Producto " + valor + "\nTOTAL " + valor);
+    assert.equal(r.importe, valor + ".00");
+    assert.equal(r.advertencias.some((s) => s.includes("Se corrigió")), false);
+  }
+});
+
+test("símbolo 6: la transcripción presentada también muestra el símbolo corregido", () => {
+  for (const total of ["410006", "41.0006", "641000", "6 41.000", "41.000 6"]) {
+    const r = extraerTicket("Pan 41.000\nTOTAL " + total);
+    assert.match(r.texto_normalizado, /TOTAL 41\.000 ₲/);
+  }
+});
+
+test("símbolo 6: las referencias contradictorias requieren revisión", () => {
+  assert.equal(extraerTicket("Pan 41.000\nTOTAL 410006\nTarjeta 410.006").importe, null);
 });

@@ -8,7 +8,9 @@ function dinero(s) {
 
 function montoDeLinea(linea) {
   // No usar el último token: el OCR puede confundir el símbolo ₲ con un 6.
-  const m = linea.match(/(?:^|[\s$₲€])(\d[\d.,]*)(?=\s|$|[₲€$])/);
+  // Símbolo separado delante del importe: "6 41.000".
+  const campo = linea.replace(/(^|\s)6\s+(?=\d[\d.,]*(?:\s|$|[₲€$]))/, "$1₲ ");
+  const m = campo.match(/(?:^|[\s$₲€])(\d[\d.,]*)(?=\s|$|[₲€$])/);
   return m ? dinero(m[1]) : null;
 }
 const esTotal = (s) => /^TOTAL(?=\b|\d)/i.test(s) && !/SUB\s*TOTAL|IVA|IMPUESTO|DESCUENTO/i.test(s);
@@ -70,28 +72,47 @@ function extraerDetalles(lineas, importe) {
 }
 
 exports.extraerTicket = (texto) => {
-  const lineas = texto.split(/\r?\n/).map((s) => s.trim().replace(/\s*[|¦]+\s*$/, "").trim()).filter(Boolean);
+  const limpiar = (s) => s.trim().replace(/\s*[|¦]+\s*$/, "").trim();
+  const lineas = texto.split(/\r?\n/).map(limpiar).filter(Boolean);
+  const moneda = /USD|US\$/i.test(texto) ? "USD" : /BRL|R\$/i.test(texto) ? "BRL" : "PYG";
+  const reemplazos = new Map();
+  const normalizarTotal = (linea, valor) => {
+    const [entero, decimal] = valor.split(".");
+    reemplazos.set(linea, "TOTAL " + entero.replace(/\B(?=(\d{3})+(?!\d))/g, ".") + (decimal === "00" ? "" : "," + decimal) + " ₲");
+  };
   const { sumaCandidata } = extraerDetalles(lineas, null);
   const pagos = lineas.filter((s) => /^(?:cr[eé]dito|d[eé]bito|tarjeta|pago)\b/i.test(s)).map(montoDeLinea).filter(Boolean);
   let totalCorregido = false;
+  let totalAmbiguo = false;
+  const referencias = new Set([sumaCandidata, ...pagos].filter(Boolean));
   const candidatos = lineas.filter(esTotal).map((s) => {
     const campo = s.replace(/^TOTAL(?=\b|\d)\s*[:=]?/i, "").trim();
     const original = montoDeLinea(campo);
     const token = campo.match(/(?:^|[\s$₲€])(\d[\d.,]*)(?=\s|$|[₲€$])/)?.[1];
-    // Solo quitar un 6 pegado al importe si existe evidencia independiente.
-    // Si el importe original cuadra, conservarlo: puede terminar realmente en 6.
-    if (token && /^(?:\d{4,}|\d{1,3}(?:\.\d{3})+)6$/.test(token) && original !== sumaCandidata) {
-      const alternativo = dinero(token.slice(0, -1));
-      if (alternativo !== null && alternativo === sumaCandidata && (!original || pagos.includes(alternativo))) {
+    if (moneda !== "PYG") return original;
+    const alternativas = new Set();
+    if (token && /^(?:\d{4,}|\d{1,3}(?:\.\d{3})+)6$/.test(token)) alternativas.add(dinero(token.slice(0, -1)));
+    if (token && /^6\d{4,}$|^6\d{1,3}(?:\.\d{3})+$/.test(token)) alternativas.add(dinero(token.slice(1)));
+    const confirmadas = [...new Set([original, ...alternativas].filter((v) => v && referencias.has(v)))];
+    if (confirmadas.length === 1) {
+      const alternativo = confirmadas[0];
+      if (alternativo !== original) {
         totalCorregido = true;
+        normalizarTotal(s, alternativo);
         return alternativo;
       }
-      // No presentar un importe diez veces mayor si hay una ambigüedad sin resolver.
-      if (alternativo !== null && alternativo === sumaCandidata) return null;
+    }
+    if (confirmadas.length > 1) {
+      totalAmbiguo = true;
+      return null;
+    }
+    if (original && /(?:^|\s)6\s+\d|\d[\d.,]*\s+6\s*$/.test(campo)) {
+      totalCorregido = true;
+      normalizarTotal(s, original);
     }
     return original;
   }).filter(Boolean);
-  const unicos = [...new Set(candidatos)], importe = unicos.length === 1 ? unicos[0] : null;
+  const unicos = [...new Set(candidatos)], importe = !totalAmbiguo && unicos.length === 1 ? unicos[0] : null;
   const f = texto.match(/\b(\d{2})[/-](\d{2})[/-](\d{4})\b/);
   let fecha = f ? `${f[3]}-${f[2]}-${f[1]}` : null;
   if (fecha) {
@@ -119,12 +140,14 @@ exports.extraerTicket = (texto) => {
   ];
   return {
     comercio, ruc, fecha, hora, numero_ticket, importe,
-    moneda: /USD|US\$/i.test(texto) ? "USD" : /BRL|R\$/i.test(texto) ? "BRL" : "PYG",
+    moneda,
+    ...(reemplazos.size ? { texto_normalizado: texto.split(/\r?\n/).map((s) => reemplazos.get(limpiar(s)) || s).join("\n") } : {}),
     categoria_sugerida: categorias.find(([, r]) => r.test(texto))?.[0] || "otros",
     detalles, descuento, impuesto,
     advertencias: [
       "Revise todos los campos antes de guardar.",
-      ...(totalCorregido ? ["Se corrigió el símbolo monetario leído como un 6 al final del total, contrastándolo con los importes del ticket. Revise el total."] : []),
+      ...(totalCorregido ? ["Se corrigió el símbolo monetario leído como un 6 junto al total, contrastándolo con los importes del ticket. Revise el total."] : []),
+      ...(totalAmbiguo ? ["Las referencias del ticket no permiten distinguir el símbolo monetario de un dígito. Revise el total impreso."] : []),
       ...(cantidadAsumida ? ["El ticket no imprime cantidades en algunos productos: se asumió 1 unidad y el importe de la línea como precio unitario. Verifique esas cantidades."] : []),
       ...(detalles.length === 0 ? ["No se pudieron identificar productos consistentes; revise la transcripción."] : []),
       ...(importe === null ? ["No se pudo determinar un total único."] : []),
