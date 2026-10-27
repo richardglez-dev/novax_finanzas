@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "Control de Gastos",
+    "slug": "control-gastos",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "py.controlgastos.app"
+    },
+    "android": {
+      "package": "py.controlgastos.app"
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Permitir seleccionar tickets de tu galería.",
+          "cameraPermission": "Permitir fotografiar tus tickets.",
+          "microphonePermission": false
+        }
+      ],
+      "expo-secure-store"
+    ]
+  }
+}

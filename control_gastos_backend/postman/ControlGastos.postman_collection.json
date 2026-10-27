@@ -1,0 +1,293 @@
+{
+  "info": {
+    "name": "Control de Gastos",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "correo",
+      "value": "prueba@example.test"
+    },
+    {
+      "key": "contrasenha",
+      "value": "CambiarSoloParaPruebas123!"
+    },
+    {
+      "key": "gastoId",
+      "value": ""
+    },
+    {
+      "key": "claveOperacion",
+      "value": "f78fb814-9cdb-4c7e-bf06-3d4cc7ddc1d3"
+    }
+  ],
+  "item": [
+    {
+      "name": "Registro",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{claveOperacion}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/usuarios/registro",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Usuario de prueba\",\n  \"correo\": \"{{correo}}\",\n  \"contrasenha\": \"{{contrasenha}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const r=pm.response.json(); if(r.data?.session_token)pm.collectionVariables.set('token',r.data.session_token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{claveOperacion}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/usuarios/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"correo\": \"{{correo}}\",\n  \"contrasenha\": \"{{contrasenha}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const r=pm.response.json(); if(r.data?.session_token)pm.collectionVariables.set('token',r.data.session_token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Categorías",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{claveOperacion}}"
+          }
+        ],
+        "url": "{{baseUrl}}/categorias"
+      }
+    },
+    {
+      "name": "Historial",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{claveOperacion}}"
+          }
+        ],
+        "url": "{{baseUrl}}/gastos"
+      }
+    },
+    {
+      "name": "Registrar gasto",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{claveOperacion}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/gastos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"importe\": \"125000.00\",\n  \"fecha\": \"2026-10-26\",\n  \"categoria_id\": 1,\n  \"comercio\": \"Comercio de prueba\",\n  \"moneda\": \"PYG\",\n  \"detalles\": []\n}"
+        }
+      }
+    },
+    {
+      "name": "Detalle",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{claveOperacion}}"
+          }
+        ],
+        "url": "{{baseUrl}}/gastos/{{gastoId}}"
+      }
+    },
+    {
+      "name": "Estadísticas",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{claveOperacion}}"
+          }
+        ],
+        "url": "{{baseUrl}}/estadisticas?mes=2026-10&moneda=PYG"
+      }
+    },
+    {
+      "name": "Ingresos",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{claveOperacion}}"
+          }
+        ],
+        "url": "{{baseUrl}}/ingresos"
+      }
+    },
+    {
+      "name": "Registrar ingreso",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{claveOperacion}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/ingresos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"importe\": \"5000000.00\",\n  \"fecha\": \"2026-10-01\",\n  \"descripcion\": \"Salario\",\n  \"moneda\": \"PYG\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Presupuesto",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{claveOperacion}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/presupuestos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"importe\": \"1000000.00\",\n  \"categoria_id\": 1,\n  \"mes\": \"2026-10\",\n  \"moneda\": \"PYG\"\n}"
+        }
+      }
+    },
+    {
+      "name": "OCR",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{claveOperacion}}"
+          }
+        ],
+        "url": "{{baseUrl}}/ocr",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "image",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

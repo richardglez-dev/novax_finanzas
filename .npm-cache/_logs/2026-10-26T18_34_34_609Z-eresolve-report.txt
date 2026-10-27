@@ -1,0 +1,22 @@
+'Log files:
+C:\ReactNative\.npm-cache\_logs\2026-10-26T18_34_34_609Z-debug-0.log
+
+# npm resolution error report
+
+While resolving: control-gastos-frontend@1.0.0
+Found: @react-navigation/bottom-tabs@6.6.1
+node_modules/@react-navigation/bottom-tabs
+  @react-navigation/bottom-tabs@"^7.21.0" from the root project
+
+Could not resolve dependency:
+@react-navigation/bottom-tabs@"^7.21.0" from the root project
+
+Conflicting peer dependency: @react-navigation/native@7.5.1
+node_modules/@react-navigation/native
+  peer @react-navigation/native@"^7.5.1" from @react-navigation/bottom-tabs@7.21.0
+  node_modules/@react-navigation/bottom-tabs
+    @react-navigation/bottom-tabs@"^7.21.0" from the root project
+
+Fix the upstream dependency conflict, or retry
+this command with --force or --legacy-peer-deps
+to accept an incorrect (and potentially broken) dependency resolution.

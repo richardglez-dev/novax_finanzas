@@ -1,0 +1,11 @@
+node_modules/
+.expo/
+.env
+android/
+ios/
+dist/
+
+.respaldo-sdk52/
+
+.herramientas/
+.actualizacion-sdk58/

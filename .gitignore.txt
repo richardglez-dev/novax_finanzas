@@ -1,0 +1,24 @@
+# Dependencias
+node_modules/
+.npm-cache/
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Expo / React Native
+.expo/
+.expo-shared/
+
+# Compilaciones
+dist/
+build/
+coverage/
+
+# Logs
+*.log
+
+# Sistema
+.DS_Store
+Thumbs.db

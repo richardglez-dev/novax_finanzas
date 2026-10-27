@@ -1,0 +1,182 @@
+0 verbose cli C:\ReactNative\control_gastos_frontend\.herramientas\node22\node.exe C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@10.8.2
+2 info using node@v22.13.0
+3 silly config load:file:C:\Program Files\nodejs\node_modules\npm\npmrc
+4 silly config load:file:C:\ReactNative\control_gastos_frontend\.npmrc
+5 silly config load:file:C:\Users\richard.gonzalez\.npmrc
+6 silly config load:file:C:\Users\richard.gonzalez\AppData\Roaming\npm\etc\npmrc
+7 verbose title npm install babel-preset-expo@~58.0.20
+8 verbose argv "install" "--save-dev" "babel-preset-expo@~58.0.20" "--cache" "C:\\ReactNative\\.npm-cache" "--no-audit" "--no-fund"
+9 verbose logfile logs-max:10 dir:C:\ReactNative\.npm-cache\_logs\2026-10-26T18_47_44_609Z-
+10 verbose logfile C:\ReactNative\.npm-cache\_logs\2026-10-26T18_47_44_609Z-debug-0.log
+11 silly packumentCache heap:4345298944 maxSize:1086324736 maxEntrySize:543162368
+12 silly logfile start cleaning logs, removing 1 files
+13 silly logfile done cleaning log files
+14 silly idealTree buildDeps
+15 silly fetch manifest babel-preset-expo@~58.0.20
+16 silly packumentCache full:https://registry.npmjs.org/babel-preset-expo cache-miss
+17 http fetch GET 200 https://registry.npmjs.org/babel-preset-expo 600ms (cache revalidated)
+18 silly packumentCache full:https://registry.npmjs.org/babel-preset-expo set size:1589807 disposed:false
+19 silly fetch manifest @babel/runtime@^7.20.0
+20 silly packumentCache full:https://registry.npmjs.org/@babel%2fruntime cache-miss
+21 http fetch GET 200 https://registry.npmjs.org/@babel%2fruntime 289ms (cache revalidated)
+22 silly packumentCache full:https://registry.npmjs.org/@babel%2fruntime set size:3555743 disposed:false
+23 silly fetch manifest expo@~58.0.19
+24 silly packumentCache full:https://registry.npmjs.org/expo cache-miss
+25 http fetch GET 200 https://registry.npmjs.org/expo 334ms (cache revalidated)
+26 silly packumentCache full:https://registry.npmjs.org/expo set size:4369232 disposed:false
+27 silly fetch manifest @expo/metro-runtime@*
+28 silly packumentCache full:https://registry.npmjs.org/@expo%2fmetro-runtime cache-miss
+29 http fetch GET 200 https://registry.npmjs.org/@expo%2fmetro-runtime 937ms (cache revalidated)
+30 silly packumentCache full:https://registry.npmjs.org/@expo%2fmetro-runtime set size:886417 disposed:false
+31 silly fetch manifest react@19.3.0
+32 silly packumentCache full:https://registry.npmjs.org/react cache-miss
+33 http fetch GET 200 https://registry.npmjs.org/react 125ms (cache hit)
+34 silly packumentCache full:https://registry.npmjs.org/react set size:7088186 disposed:false
+35 silly fetch manifest react-dom@*
+36 silly packumentCache full:https://registry.npmjs.org/react-dom cache-miss
+37 http fetch GET 200 https://registry.npmjs.org/react-dom 271ms (cache revalidated)
+38 silly packumentCache full:https://registry.npmjs.org/react-dom set size:9568923 disposed:false
+39 silly fetch manifest react@^19.3.1
+40 silly packumentCache full:https://registry.npmjs.org/react cache-miss
+41 http fetch GET 200 https://registry.npmjs.org/react 147ms (cache hit)
+42 silly packumentCache full:https://registry.npmjs.org/react set size:7088186 disposed:false
+43 silly fetch manifest react-native@0.88.0
+44 silly packumentCache full:https://registry.npmjs.org/react-native cache-miss
+45 http fetch GET 200 https://registry.npmjs.org/react-native 173ms (cache hit)
+46 silly packumentCache full:https://registry.npmjs.org/react-native set size:16050313 disposed:false
+47 silly fetch manifest @types/react@~19.3.0
+48 silly packumentCache full:https://registry.npmjs.org/@types%2freact cache-miss
+49 http fetch GET 200 https://registry.npmjs.org/@types%2freact 90ms (cache hit)
+50 silly packumentCache full:https://registry.npmjs.org/@types%2freact set size:2642195 disposed:false
+51 silly fetch manifest react-native-web@*
+52 silly packumentCache full:https://registry.npmjs.org/react-native-web cache-miss
+53 http fetch GET 200 https://registry.npmjs.org/react-native-web 389ms (cache revalidated)
+54 silly packumentCache full:https://registry.npmjs.org/react-native-web set size:1095623 disposed:false
+55 silly fetch manifest react-native-webview@*
+56 silly packumentCache full:https://registry.npmjs.org/react-native-webview cache-miss
+57 http fetch GET 200 https://registry.npmjs.org/react-native-webview 417ms (cache revalidated)
+58 silly packumentCache full:https://registry.npmjs.org/react-native-webview set size:1379763 disposed:false
+59 silly fetch manifest expo-widgets@^58.0.23
+60 silly packumentCache full:https://registry.npmjs.org/expo-widgets cache-miss
+61 http fetch GET 200 https://registry.npmjs.org/expo-widgets 376ms (cache revalidated)
+62 silly packumentCache full:https://registry.npmjs.org/expo-widgets set size:472759 disposed:false
+63 silly fetch manifest react-refresh@>=0.14.0 <1.0.0
+64 silly packumentCache full:https://registry.npmjs.org/react-refresh cache-miss
+65 http fetch GET 200 https://registry.npmjs.org/react-refresh 188ms (cache revalidated)
+66 silly packumentCache full:https://registry.npmjs.org/react-refresh set size:6716856 disposed:false
+67 silly placeDep ROOT babel-preset-expo@58.0.20 OK for: control-gastos-frontend@1.0.0 want: ~58.0.20
+68 silly reify mark retired [
+68 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\expo\\node_modules\\babel-preset-expo'
+68 silly reify ]
+69 silly reify moves {
+69 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\expo\\node_modules\\babel-preset-expo': 'C:\\ReactNative\\control_gastos_frontend\\node_modules\\expo\\node_modules\\.babel-preset-expo-3uZjct8Y'
+69 silly reify }
+70 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\lightningcss-win32-arm64-msvc
+71 silly reify mark deleted [
+71 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\lightningcss-win32-arm64-msvc'
+71 silly reify ]
+72 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\lightningcss-linux-x64-musl
+73 silly reify mark deleted [
+73 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\lightningcss-linux-x64-musl'
+73 silly reify ]
+74 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\lightningcss-linux-x64-gnu
+75 silly reify mark deleted [
+75 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\lightningcss-linux-x64-gnu'
+75 silly reify ]
+76 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\lightningcss-linux-arm64-musl
+77 silly reify mark deleted [
+77 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\lightningcss-linux-arm64-musl'
+77 silly reify ]
+78 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\lightningcss-linux-arm64-gnu
+79 silly reify mark deleted [
+79 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\lightningcss-linux-arm64-gnu'
+79 silly reify ]
+80 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\lightningcss-linux-arm-gnueabihf
+81 silly reify mark deleted [
+81 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\lightningcss-linux-arm-gnueabihf'
+81 silly reify ]
+82 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\lightningcss-freebsd-x64
+83 silly reify mark deleted [
+83 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\lightningcss-freebsd-x64'
+83 silly reify ]
+84 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\lightningcss-darwin-x64
+85 silly reify mark deleted [
+85 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\lightningcss-darwin-x64'
+85 silly reify ]
+86 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\lightningcss-darwin-arm64
+87 silly reify mark deleted [
+87 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\lightningcss-darwin-arm64'
+87 silly reify ]
+88 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\lightningcss-android-arm64
+89 silly reify mark deleted [
+89 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\lightningcss-android-arm64'
+89 silly reify ]
+90 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\@noxcturnal\noxcturnal-win32-arm64-msvc
+91 silly reify mark deleted [
+91 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\@noxcturnal\\noxcturnal-win32-arm64-msvc'
+91 silly reify ]
+92 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\@noxcturnal\noxcturnal-linux-x64-musl
+93 silly reify mark deleted [
+93 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\@noxcturnal\\noxcturnal-linux-x64-musl'
+93 silly reify ]
+94 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\@noxcturnal\noxcturnal-linux-x64-gnu
+95 silly reify mark deleted [
+95 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\@noxcturnal\\noxcturnal-linux-x64-gnu'
+95 silly reify ]
+96 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\@noxcturnal\noxcturnal-linux-arm64-musl
+97 silly reify mark deleted [
+97 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\@noxcturnal\\noxcturnal-linux-arm64-musl'
+97 silly reify ]
+98 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\@noxcturnal\noxcturnal-linux-arm64-gnu
+99 silly reify mark deleted [
+99 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\@noxcturnal\\noxcturnal-linux-arm64-gnu'
+99 silly reify ]
+100 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\@noxcturnal\noxcturnal-darwin-x64
+101 silly reify mark deleted [
+101 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\@noxcturnal\\noxcturnal-darwin-x64'
+101 silly reify ]
+102 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\@noxcturnal\noxcturnal-darwin-arm64
+103 silly reify mark deleted [
+103 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\@noxcturnal\\noxcturnal-darwin-arm64'
+103 silly reify ]
+104 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\@expo\modules-macros-win32-arm64
+105 silly reify mark deleted [
+105 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\@expo\\modules-macros-win32-arm64'
+105 silly reify ]
+106 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\@expo\modules-macros-linux-x64
+107 silly reify mark deleted [
+107 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\@expo\\modules-macros-linux-x64'
+107 silly reify ]
+108 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\@expo\modules-macros-linux-arm64
+109 silly reify mark deleted [
+109 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\@expo\\modules-macros-linux-arm64'
+109 silly reify ]
+110 silly ADD node_modules/babel-preset-expo
+111 silly ADD
+112 silly ADD
+113 silly ADD
+114 silly ADD
+115 silly ADD
+116 silly ADD
+117 silly ADD
+118 silly ADD
+119 silly ADD
+120 silly ADD
+121 silly ADD
+122 silly ADD
+123 silly ADD
+124 silly ADD
+125 silly ADD
+126 silly ADD
+127 silly ADD
+128 silly ADD
+129 silly ADD
+130 silly ADD
+131 silly REMOVE node_modules/expo/node_modules/babel-preset-expo
+132 verbose cwd C:\ReactNative\control_gastos_frontend
+133 verbose os Windows_NT 10.0.22631
+134 verbose node v22.13.0
+135 verbose npm  v10.8.2
+136 verbose exit 0
+137 info ok

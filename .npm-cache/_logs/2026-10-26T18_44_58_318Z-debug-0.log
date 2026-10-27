@@ -1,0 +1,187 @@
+0 verbose cli C:\ReactNative\control_gastos_frontend\node_modules\node\bin\node.exe C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@10.8.2
+2 info using node@v22.23.4
+3 silly config load:file:C:\Program Files\nodejs\node_modules\npm\npmrc
+4 silly config load:file:C:\ReactNative\control_gastos_frontend\.npmrc
+5 silly config load:file:C:\Users\richard.gonzalez\.npmrc
+6 silly config load:file:C:\Users\richard.gonzalez\AppData\Roaming\npm\etc\npmrc
+7 verbose title npm install react-native-safe-area-context@~5.10.1 react-native-screens@~4.30.0
+8 verbose argv "install" "react-native-safe-area-context@~5.10.1" "react-native-screens@~4.30.0" "--cache" "C:\\ReactNative\\.npm-cache" "--no-audit" "--no-fund"
+9 verbose logfile logs-max:10 dir:C:\ReactNative\.npm-cache\_logs\2026-10-26T18_44_58_318Z-
+10 verbose logfile C:\ReactNative\.npm-cache\_logs\2026-10-26T18_44_58_318Z-debug-0.log
+11 silly packumentCache heap:4345298944 maxSize:1086324736 maxEntrySize:543162368
+12 silly logfile start cleaning logs, removing 1 files
+13 silly logfile done cleaning log files
+14 silly idealTree buildDeps
+15 silly fetch manifest react-native-safe-area-context@~5.10.1
+16 silly packumentCache full:https://registry.npmjs.org/react-native-safe-area-context cache-miss
+17 verbose shrinkwrap failed to load node_modules/.package-lock.json missing from lockfile: node_modules/node/node_modules/node-bin-setup
+18 http fetch GET 200 https://registry.npmjs.org/react-native-safe-area-context 646ms (cache revalidated)
+19 silly packumentCache full:https://registry.npmjs.org/react-native-safe-area-context set size:693669 disposed:false
+20 silly fetch manifest react@19.3.0
+21 silly packumentCache full:https://registry.npmjs.org/react cache-miss
+22 http fetch GET 200 https://registry.npmjs.org/react 164ms (cache revalidated)
+23 silly packumentCache full:https://registry.npmjs.org/react set size:7088186 disposed:false
+24 silly fetch manifest react-native@0.88.0
+25 silly packumentCache full:https://registry.npmjs.org/react-native cache-miss
+26 http fetch GET 200 https://registry.npmjs.org/react-native 428ms (cache revalidated)
+27 silly packumentCache full:https://registry.npmjs.org/react-native set size:16050313 disposed:false
+28 silly fetch manifest @types/react@~19.3.0
+29 silly packumentCache full:https://registry.npmjs.org/@types%2freact cache-miss
+30 http fetch GET 200 https://registry.npmjs.org/@types%2freact 399ms (cache revalidated)
+31 silly packumentCache full:https://registry.npmjs.org/@types%2freact set size:2642195 disposed:false
+32 silly fetch manifest react-native-screens@~4.30.0
+33 silly packumentCache full:https://registry.npmjs.org/react-native-screens cache-miss
+34 http fetch GET 200 https://registry.npmjs.org/react-native-screens 529ms (cache revalidated)
+35 silly packumentCache full:https://registry.npmjs.org/react-native-screens set size:4810889 disposed:false
+36 silly placeDep ROOT react-native-safe-area-context@5.10.1 REPLACE for: control-gastos-frontend@1.0.0 want: ~5.10.1
+37 silly placeDep ROOT react-native-screens@4.30.0 REPLACE for: control-gastos-frontend@1.0.0 want: ~4.30.0
+38 silly reify mark retired [
+38 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\node\\node_modules\\node-win-x64',
+38 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\node\\node_modules\\.bin\\node',
+38 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\node\\node_modules\\.bin\\node.cmd',
+38 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\node\\node_modules\\.bin\\node.ps1'
+38 silly reify ]
+39 silly reify mark retired [
+39 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\node\\node_modules\\node-bin-setup'
+39 silly reify ]
+40 silly reify mark retired [
+40 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\react-native-screens'
+40 silly reify ]
+41 silly reify mark retired [
+41 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\react-native-safe-area-context'
+41 silly reify ]
+42 silly reify moves {
+42 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\node\\node_modules\\node-win-x64': 'C:\\ReactNative\\control_gastos_frontend\\node_modules\\node\\node_modules\\.node-win-x64-LkVwxgvD',
+42 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\node\\node_modules\\.bin\\node': 'C:\\ReactNative\\control_gastos_frontend\\node_modules\\node\\node_modules\\.bin\\.node-0FFcIuPc',
+42 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\node\\node_modules\\.bin\\node.cmd': 'C:\\ReactNative\\control_gastos_frontend\\node_modules\\node\\node_modules\\.bin\\.node.cmd-Szixm59c',
+42 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\node\\node_modules\\.bin\\node.ps1': 'C:\\ReactNative\\control_gastos_frontend\\node_modules\\node\\node_modules\\.bin\\.node.ps1-clwJL3WV',
+42 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\node\\node_modules\\node-bin-setup': 'C:\\ReactNative\\control_gastos_frontend\\node_modules\\node\\node_modules\\.node-bin-setup-hI2FRzhc',
+42 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\react-native-screens': 'C:\\ReactNative\\control_gastos_frontend\\node_modules\\.react-native-screens-pGAhfnd5',
+42 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\react-native-safe-area-context': 'C:\\ReactNative\\control_gastos_frontend\\node_modules\\.react-native-safe-area-context-TeuWHNZY'
+42 silly reify }
+43 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\lightningcss-win32-arm64-msvc
+44 silly reify mark deleted [
+44 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\lightningcss-win32-arm64-msvc'
+44 silly reify ]
+45 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\lightningcss-linux-x64-musl
+46 silly reify mark deleted [
+46 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\lightningcss-linux-x64-musl'
+46 silly reify ]
+47 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\lightningcss-linux-x64-gnu
+48 silly reify mark deleted [
+48 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\lightningcss-linux-x64-gnu'
+48 silly reify ]
+49 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\lightningcss-linux-arm64-musl
+50 silly reify mark deleted [
+50 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\lightningcss-linux-arm64-musl'
+50 silly reify ]
+51 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\lightningcss-linux-arm64-gnu
+52 silly reify mark deleted [
+52 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\lightningcss-linux-arm64-gnu'
+52 silly reify ]
+53 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\lightningcss-linux-arm-gnueabihf
+54 silly reify mark deleted [
+54 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\lightningcss-linux-arm-gnueabihf'
+54 silly reify ]
+55 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\lightningcss-freebsd-x64
+56 silly reify mark deleted [
+56 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\lightningcss-freebsd-x64'
+56 silly reify ]
+57 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\lightningcss-darwin-x64
+58 silly reify mark deleted [
+58 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\lightningcss-darwin-x64'
+58 silly reify ]
+59 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\lightningcss-darwin-arm64
+60 silly reify mark deleted [
+60 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\lightningcss-darwin-arm64'
+60 silly reify ]
+61 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\lightningcss-android-arm64
+62 silly reify mark deleted [
+62 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\lightningcss-android-arm64'
+62 silly reify ]
+63 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\@noxcturnal\noxcturnal-win32-arm64-msvc
+64 silly reify mark deleted [
+64 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\@noxcturnal\\noxcturnal-win32-arm64-msvc'
+64 silly reify ]
+65 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\@noxcturnal\noxcturnal-linux-x64-musl
+66 silly reify mark deleted [
+66 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\@noxcturnal\\noxcturnal-linux-x64-musl'
+66 silly reify ]
+67 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\@noxcturnal\noxcturnal-linux-x64-gnu
+68 silly reify mark deleted [
+68 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\@noxcturnal\\noxcturnal-linux-x64-gnu'
+68 silly reify ]
+69 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\@noxcturnal\noxcturnal-linux-arm64-musl
+70 silly reify mark deleted [
+70 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\@noxcturnal\\noxcturnal-linux-arm64-musl'
+70 silly reify ]
+71 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\@noxcturnal\noxcturnal-linux-arm64-gnu
+72 silly reify mark deleted [
+72 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\@noxcturnal\\noxcturnal-linux-arm64-gnu'
+72 silly reify ]
+73 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\@noxcturnal\noxcturnal-darwin-x64
+74 silly reify mark deleted [
+74 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\@noxcturnal\\noxcturnal-darwin-x64'
+74 silly reify ]
+75 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\@noxcturnal\noxcturnal-darwin-arm64
+76 silly reify mark deleted [
+76 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\@noxcturnal\\noxcturnal-darwin-arm64'
+76 silly reify ]
+77 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\@expo\modules-macros-win32-arm64
+78 silly reify mark deleted [
+78 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\@expo\\modules-macros-win32-arm64'
+78 silly reify ]
+79 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\@expo\modules-macros-linux-x64
+80 silly reify mark deleted [
+80 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\@expo\\modules-macros-linux-x64'
+80 silly reify ]
+81 verbose reify failed optional dependency C:\ReactNative\control_gastos_frontend\node_modules\@expo\modules-macros-linux-arm64
+82 silly reify mark deleted [
+82 silly reify   'C:\\ReactNative\\control_gastos_frontend\\node_modules\\@expo\\modules-macros-linux-arm64'
+82 silly reify ]
+83 silly tarball no local data for react-native-safe-area-context@https://registry.npmjs.org/react-native-safe-area-context/-/react-native-safe-area-context-5.10.1.tgz. Extracting by manifest.
+84 silly tarball no local data for react-native-screens@https://registry.npmjs.org/react-native-screens/-/react-native-screens-4.30.0.tgz. Extracting by manifest.
+85 http fetch GET 200 https://registry.npmjs.org/react-native-safe-area-context/-/react-native-safe-area-context-5.10.1.tgz 6479ms (cache miss)
+86 http fetch GET 200 https://registry.npmjs.org/react-native-screens/-/react-native-screens-4.30.0.tgz 59645ms (cache miss)
+87 warn cleanup Failed to remove some directories [
+87 warn cleanup   [
+87 warn cleanup     'C:\\ReactNative\\control_gastos_frontend\\node_modules\\node\\node_modules\\.node-win-x64-LkVwxgvD',
+87 warn cleanup     [Error: EPERM: operation not permitted, unlink 'C:\ReactNative\control_gastos_frontend\node_modules\node\node_modules\.node-win-x64-LkVwxgvD\bin\node.exe'] {
+87 warn cleanup       errno: -4048,
+87 warn cleanup       code: 'EPERM',
+87 warn cleanup       syscall: 'unlink',
+87 warn cleanup       path: 'C:\\ReactNative\\control_gastos_frontend\\node_modules\\node\\node_modules\\.node-win-x64-LkVwxgvD\\bin\\node.exe'
+87 warn cleanup     }
+87 warn cleanup   ]
+87 warn cleanup ]
+88 silly ADD
+89 silly ADD
+90 silly ADD
+91 silly ADD
+92 silly ADD
+93 silly ADD
+94 silly ADD
+95 silly ADD
+96 silly ADD
+97 silly ADD
+98 silly ADD
+99 silly ADD
+100 silly ADD
+101 silly ADD
+102 silly ADD
+103 silly ADD
+104 silly ADD
+105 silly ADD
+106 silly ADD
+107 silly ADD
+108 silly CHANGE node_modules/react-native-safe-area-context
+109 silly CHANGE node_modules/react-native-screens
+110 silly REMOVE node_modules/node/node_modules/node-bin-setup
+111 silly REMOVE node_modules/node/node_modules/node-win-x64
+112 verbose cwd C:\ReactNative\control_gastos_frontend
+113 verbose os Windows_NT 10.0.22631
+114 verbose node v22.23.4
+115 verbose npm  v10.8.2
+116 verbose exit 0
+117 info ok

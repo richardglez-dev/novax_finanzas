@@ -1,0 +1,93 @@
+# Inventario de archivos de entrega
+
+Se omiten node_modules, cachés, exportaciones y datos de idioma OCR descargados.
+
+## control_gastos_backend (38 archivos)
+
+- `.env.example`
+- `.gitignore`
+- `ANALISIS_ARQUITECTURA.md`
+- `app.js`
+- `ARQUITECTURA.md`
+- `BASE_DATOS.sql`
+- `config/config.js`
+- `config/firebase.js`
+- `config/passport.js`
+- `CONFIGURACION_FIREBASE.md`
+- `controladores/finanzasControlador.js`
+- `controladores/usuarioControlador.js`
+- `ENDPOINTS.md`
+- `modelos/finanzas.js`
+- `package-lock.json`
+- `package.json`
+- `PLAN_IMPLEMENTACION.md`
+- `postman/ControlGastos.postman_collection.json`
+- `README.md`
+- `RESULTADOS_VALIDACION.md`
+- `rutas/finanzasRutas.js`
+- `scripts/limpiarArchivos.js`
+- `scripts/probarOCR.js`
+- `servicios/ocr/extraerTicket.js`
+- `servicios/ocr/proveedorOCR.js`
+- `servicios/ticketsServicio.js`
+- `servidor.js`
+- `storage.rules`
+- `tests/api.test.cjs`
+- `tests/autenticacion.test.cjs`
+- `tests/mysql.test.cjs`
+- `tests/reglas.test.cjs`
+- `tests/storage.test.cjs`
+- `utilidades/cloud_storage.js`
+- `utilidades/errores.js`
+- `utilidades/imagenes.js`
+- `utilidades/importes.js`
+- `utilidades/validaciones.js`
+
+## control_gastos_frontend (46 archivos)
+
+- `.env.example`
+- `.gitignore`
+- `ANALISIS_ARQUITECTURA.md`
+- `app.json`
+- `App.tsx`
+- `ARQUITECTURA.md`
+- `babel.config.js`
+- `index.ts`
+- `package-lock.json`
+- `package.json`
+- `README.md`
+- `RESULTADOS_VALIDACION.md`
+- `src/Datos/recursos/local/SesionLocal.ts`
+- `src/Datos/recursos/remoto/api/ApiGastos.ts`
+- `src/Datos/repositorios/AutRepositorio.ts`
+- `src/Datos/repositorios/FinanzasRepositorio.ts`
+- `src/Dominio/casosUsos/autenticacion/Autenticar.ts`
+- `src/Dominio/casosUsos/finanzas/OperacionesFinanzas.ts`
+- `src/Dominio/entidades/Finanzas.ts`
+- `src/Dominio/repositorios/AutRepositorio.ts`
+- `src/Dominio/repositorios/FinanzasRepositorio.ts`
+- `src/Presentacion/components/Controles.tsx`
+- `src/Presentacion/components/GraficoBarras.tsx`
+- `src/Presentacion/context/ContextoFinanzas.tsx`
+- `src/Presentacion/context/ContextoUsuario.tsx`
+- `src/Presentacion/navegacion/NavegacionPrincipal.tsx`
+- `src/Presentacion/navegacion/tipos.ts`
+- `src/Presentacion/theme/Tema.ts`
+- `src/Presentacion/utilidades/importes.ts`
+- `src/Presentacion/views/acceso/PantallaAcceso.tsx`
+- `src/Presentacion/views/acceso/ViewModel.tsx`
+- `src/Presentacion/views/detalle/PantallaDetalleGasto.tsx`
+- `src/Presentacion/views/detalle/ViewModel.tsx`
+- `src/Presentacion/views/estadisticas/PantallaEstadisticas.tsx`
+- `src/Presentacion/views/gastos/PantallaRegistrarGasto.tsx`
+- `src/Presentacion/views/gastos/ViewModel.tsx`
+- `src/Presentacion/views/historial/PantallaHistorial.tsx`
+- `src/Presentacion/views/historial/ViewModel.tsx`
+- `src/Presentacion/views/ingresos/PantallaIngresos.tsx`
+- `src/Presentacion/views/ingresos/ViewModel.tsx`
+- `src/Presentacion/views/panel/PantallaPanel.tsx`
+- `src/Presentacion/views/panel/ViewModel.tsx`
+- `src/Presentacion/views/presupuestos/PantallaPresupuestos.tsx`
+- `src/Presentacion/views/presupuestos/ViewModel.tsx`
+- `tests/importes.test.cjs`
+- `tsconfig.json`
