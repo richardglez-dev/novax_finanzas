@@ -24,7 +24,15 @@ exports.crearProveedor = () => {
             await worker.terminate();
             throw fallo(504, "OCR cancelado.");
           }
-          const { data } = await worker.recognize(buffer);
+          // Mantener descripción e importe en la misma fila del comprobante.
+          await worker.setParameters({
+            tessedit_pageseg_mode: "6",
+            preserve_interword_spaces: "1",
+          });
+          // Normalizar orientación y decodificación para el OCR. La foto que
+          // se conserva en Storage sigue siendo el archivo original.
+          const imagen = await require("sharp")(buffer).rotate().toBuffer();
+          const { data } = await worker.recognize(imagen);
           return { texto: data.text, confianza: data.confidence };
         })();
         return await Promise.race([

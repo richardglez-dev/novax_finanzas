@@ -45,7 +45,7 @@ exports.crearServicio = (
       };
     }
     const path =
-      "usuarios/" +
+      "facturas_gastos/usuarios/" +
       usuario +
       "/gastos/" +
       clave +

@@ -63,7 +63,7 @@ test("subida conserva bytes originales y devuelve borrador revisable", async () 
   let subida = false;
   const almacen = {
     guardar: async (path, bytes, mime) => {
-      assert.ok(path.startsWith("usuarios/" + usuario + "/gastos/" + id + "/"));
+      assert.ok(path.startsWith("facturas_gastos/usuarios/" + usuario + "/gastos/" + id + "/"));
       assert.equal(bytes, buffer);
       assert.equal(mime, "image/png");
       subida = true;
